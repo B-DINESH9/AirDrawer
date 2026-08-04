@@ -52,9 +52,8 @@ Draw in the air with your dominant hand and manipulate your creations in real-ti
 3.  **Use**: Grant camera permissions and raise your hands in view!
 
 ## 👨‍💻 Developer
-**Akshat Singh**  
-📸 Instagram: [@code.akshat.in](https://www.instagram.com/code.akshat.in/)  
-🐙 GitHub: [Axshatt](https://github.com/Axshatt)
+**B-DINESH9**  
+🐙 GitHub: [B-DINESH9](https://github.com/B-DINESH9)
 
 ---
 *Built with passion for AI and Spatial Computing.*

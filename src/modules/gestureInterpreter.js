@@ -143,7 +143,10 @@ export class GestureInterpreter {
     const isFingerUp = (fingerIndex) => {
       const tip = landmarks[fingerIndex * 4 + 4];
       const pip = landmarks[fingerIndex * 4 + 2];
-      return tip.y < pip.y;
+      const wrist = landmarks[0];
+      const distTip = Math.hypot(tip.x - wrist.x, tip.y - wrist.y);
+      const distPip = Math.hypot(pip.x - wrist.x, pip.y - wrist.y);
+      return distTip > distPip;
     };
 
     const indexUp = isFingerUp(1);

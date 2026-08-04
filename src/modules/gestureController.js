@@ -17,11 +17,12 @@ export class GestureController {
     if (!landmarks) return GESTURES.IDLE;
 
     const isFingerUp = (fingerIndex) => {
-      // Finger indices: 0:Thumb, 1:Index, 2:Middle, 3:Ring, 4:Pinky
-      // Landmarks: Thumb(4), Index(8), Middle(12), Ring(16), Pinky(20)
       const tip = landmarks[fingerIndex * 4 + 4];
       const pip = landmarks[fingerIndex * 4 + 2];
-      return tip.y < pip.y;
+      const wrist = landmarks[0];
+      const distTip = Math.hypot(tip.x - wrist.x, tip.y - wrist.y);
+      const distPip = Math.hypot(pip.x - wrist.x, pip.y - wrist.y);
+      return distTip > distPip;
     };
 
     const thumbUp = isFingerUp(0);
@@ -41,7 +42,8 @@ export class GestureController {
     }
 
     // 2. Fist (No fingers up) -> CLEAR (Maybe needs a hold time)
-    if (!indexUp && !middleUp && !ringUp && !pinkyUp && !thumbUp) {
+    // Ignore thumb to make fist detection more reliable
+    if (!indexUp && !middleUp && !ringUp && !pinkyUp) {
       return GESTURES.CLEAR;
     }
 

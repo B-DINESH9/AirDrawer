@@ -20,9 +20,9 @@ export class HandTracker {
 
     this.hands.setOptions({
       maxNumHands: 2,
-      modelComplexity: 1,
-      minDetectionConfidence: 0.5,
-      minTrackingConfidence: 0.5,
+      modelComplexity: 0,
+      minDetectionConfidence: 0.7,
+      minTrackingConfidence: 0.7,
     });
 
     this.hands.onResults(onResults);
@@ -40,11 +40,11 @@ export class HandTracker {
   }
 
   static isFingerUp(landmarks, fingerIndex) {
-    // MediaPipe Hand Landmarks: 
-    // Thumb: 4, Index: 8, Middle: 12, Ring: 16, Pinky: 20
-    // Tip is further up (y is smaller) than the PIP joint (tip-2)
     const tip = landmarks[fingerIndex * 4 + 4];
     const pip = landmarks[fingerIndex * 4 + 2];
-    return tip.y < pip.y;
+    const wrist = landmarks[0];
+    const distTip = Math.hypot(tip.x - wrist.x, tip.y - wrist.y);
+    const distPip = Math.hypot(pip.x - wrist.x, pip.y - wrist.y);
+    return distTip > distPip;
   }
 }
